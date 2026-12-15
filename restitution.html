@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Correspondances & Échange privé</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Correspondances & Échange privé</h1>
+      <p class="subtitle">Rapprochement des déclarations et vérification des détails</p>
+    </div>
+  </header>
+
+  <nav>
+    <a href="index.html">Déclarer & Catalogue</a>
+    <a href="restitution.html">Correspondances & Échange</a>
+    <a href="admin.html">Agent & Administrateur</a>
+  </nav>
+
+  <div class="boite">
+    <h2>Propositions de correspondances</h2>
+    <div id="matches"></div>
+  </div>
+
+  <div class="boite">
+    <h2>Échange privé pour vérifier les caractéristiques</h2>
+    <select id="selectDemande" onchange="voirMsgs()"></select>
+    <div class="row">
+      <select id="expediteur">
+        <option value="Déclarant">Déclarant</option>
+        <option value="Agent de dépôt">Agent de dépôt</option>
+      </select>
+      <input id="msg" placeholder="Poser une question ou préciser un détail non publié...">
+    </div>
+    <button onclick="envoyerMsg()">Envoyer le message</button>
+    <div id="msgs"></div>
+  </div>
+
+  <script src="app2.js"></script>
+</body>
+</html>
