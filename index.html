@@ -5,7 +5,20 @@
   <title>Objets Perdus & Trouvés — Déclarations & Catalogue</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-role="finder" class="has-role-switch">
+  <div class="role-switcher" role="group" aria-label="Changer de vue">
+    <button type="button" class="role-option" data-role-btn="finder" onclick="definirVue('finder')">Trouveur</button>
+    <button type="button" class="switch-icon-btn" onclick="basculerVue()" title="Basculer entre la vue Trouveur et la vue Perdant" aria-label="Basculer entre la vue Trouveur et la vue Perdant">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 3l4 4-4 4"></path>
+        <path d="M20 7H4"></path>
+        <path d="M8 21l-4-4 4-4"></path>
+        <path d="M4 17h16"></path>
+      </svg>
+    </button>
+    <button type="button" class="role-option" data-role-btn="loser" onclick="definirVue('loser')">Perdant</button>
+  </div>
+
   <header>
     <div>
       <h1>Objets Perdus & Trouvés</h1>
@@ -19,8 +32,11 @@
     <a href="Admin.html">Agent & Administrateur</a>
   </nav>
 
+  <div id="vueBanner" class="vue-banner"></div>
+  <div id="tourActuel"></div>
+
   <div class="boite">
-    <h2>Déclarer un objet (Rôle : Déclarant / Agent)</h2>
+    <h2 id="titreDeclaration">Déclarer un objet (Rôle : Déclarant / Agent)</h2>
     <p class="alerte-secu">
       Les coordonnées personnelles, photos de pièces d'identité et détails de vérification ne sont jamais affichés publiquement.
     </p>
@@ -49,11 +65,12 @@
       <input id="contactPrive" placeholder="Contact privé (non publié)">
     </div>
 
-    <button onclick="ajouterObjet()">Publier la déclaration</button>
+    <button id="btnDeclarer" onclick="ajouterObjet()">Publier la déclaration</button>
+    <div id="declarationFeedback"></div>
   </div>
 
   <div class="boite">
-    <h2>Recherche et filtrage des annonces</h2>
+    <h2 id="titreCatalogue">Recherche et filtrage des annonces</h2>
     <div class="row">
       <input id="recherche" placeholder="Mot-clé (objet, lieu, description)..." oninput="afficherObjets()">
       <select id="filtreType" onchange="afficherObjets()">
@@ -71,6 +88,7 @@
     <div id="liste"></div>
   </div>
 
+  <script src="role-switch.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

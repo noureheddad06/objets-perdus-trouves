@@ -5,7 +5,20 @@
   <title>Correspondances & Échange privé</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-role="finder" class="has-role-switch">
+  <div class="role-switcher" role="group" aria-label="Changer de vue">
+    <button type="button" class="role-option" data-role-btn="finder" onclick="definirVue('finder')">Trouveur</button>
+    <button type="button" class="switch-icon-btn" onclick="basculerVue()" title="Basculer entre la vue Trouveur et la vue Perdant" aria-label="Basculer entre la vue Trouveur et la vue Perdant">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 3l4 4-4 4"></path>
+        <path d="M20 7H4"></path>
+        <path d="M8 21l-4-4 4-4"></path>
+        <path d="M4 17h16"></path>
+      </svg>
+    </button>
+    <button type="button" class="role-option" data-role-btn="loser" onclick="definirVue('loser')">Perdant</button>
+  </div>
+
   <header>
     <div>
       <h1>Correspondances & Échange privé</h1>
@@ -19,17 +32,22 @@
     <a href="Admin.html">Agent & Administrateur</a>
   </nav>
 
+  <div id="vueBanner" class="vue-banner"></div>
+  <div id="tourActuel"></div>
+
   <div class="boite">
     <h2>Propositions de correspondances</h2>
     <div id="matches"></div>
   </div>
 
-  <div class="boite">
+  <div id="echangeBox" class="boite">
     <h2>Échange privé pour vérifier les caractéristiques</h2>
     <select id="selectDemande" onchange="voirMsgs()"></select>
+    <div id="turnChatBanner"></div>
     <div class="row">
       <select id="expediteur">
-        <option value="Déclarant">Déclarant</option>
+        <option value="Déclarant">Déclarant (Perdant)</option>
+        <option value="Trouveur">Trouveur</option>
         <option value="Agent de dépôt">Agent de dépôt</option>
       </select>
       <input id="msg" placeholder="Poser une question ou préciser un détail non publié...">
@@ -38,6 +56,7 @@
     <div id="msgs"></div>
   </div>
 
+  <script src="role-switch.js"></script>
   <script src="app2.js"></script>
 </body>
 </html>
