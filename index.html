@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Objets Perdus & Trouvés — Déclarations & Catalogue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Objets Perdus & Trouvés</h1>
+      <p class="subtitle">Transports, hébergements et espaces événementiels</p>
+    </div>
+  </header>
+
+  <nav>
+    <a href="index.html">Déclarer & Catalogue</a>
+    <a href="restitution.html">Correspondances & Échange</a>
+    <a href="admin.html">Agent & Administrateur</a>
+  </nav>
+
+  <div class="boite">
+    <h2>Déclarer un objet (Rôle : Déclarant / Agent)</h2>
+    <p class="alerte-secu">
+      Les coordonnées personnelles, photos de pièces d'identité et détails de vérification ne sont jamais affichés publiquement.
+    </p>
+
+    <div class="row">
+      <select id="type">
+        <option value="perdu">Objet perdu</option>
+        <option value="trouve">Objet trouvé</option>
+      </select>
+      <select id="categorie">
+        <option value="Transports">Transports</option>
+        <option value="Hébergements">Hébergements</option>
+        <option value="Espaces événementiels">Espaces événementiels</option>
+      </select>
+      <input id="date" type="date">
+      <input id="lieu" placeholder="Lieu précis (ex: Gare, Hôtel, Salle A)">
+    </div>
+
+    <div class="row">
+      <input id="titre" placeholder="Objet (ex: Sac à dos, Clés, Trousse)">
+      <input id="description" placeholder="Description publique (couleur, taille...)">
+    </div>
+
+    <div class="row">
+      <input id="secret" placeholder="Détail non publié pour vérification (ex: gravure, contenu)">
+      <input id="contactPrive" placeholder="Contact privé (non publié)">
+    </div>
+
+    <button onclick="ajouterObjet()">Publier la déclaration</button>
+  </div>
+
+  <div class="boite">
+    <h2>Recherche et filtrage des annonces</h2>
+    <div class="row">
+      <input id="recherche" placeholder="Mot-clé (objet, lieu, description)..." oninput="afficherObjets()">
+      <select id="filtreType" onchange="afficherObjets()">
+        <option value="">Tous les statuts de déclaration</option>
+        <option value="perdu">Perdus</option>
+        <option value="trouve">Trouvés</option>
+      </select>
+      <select id="filtreCategorie" onchange="afficherObjets()">
+        <option value="">Toutes catégories</option>
+        <option value="Transports">Transports</option>
+        <option value="Hébergements">Hébergements</option>
+        <option value="Espaces événementiels">Espaces événementiels</option>
+      </select>
+    </div>
+    <div id="liste"></div>
+  </div>
+
+  <script src="app1.js"></script>
+</body>
+</html>
+
+
