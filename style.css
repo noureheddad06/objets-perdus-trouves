@@ -1,0 +1,364 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+/* Transition fluide entre les pages */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: pageFadeOut 0.22s ease both;
+}
+
+::view-transition-new(root) {
+  animation: pageFadeIn 0.28s ease both;
+}
+
+@keyframes pageFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:root {
+  --indigo: #4f46e5;
+  --indigo-dark: #3730a3;
+  --violet: #7c3aed;
+  --cyan: #06b6d4;
+  --emerald: #10b981;
+  --emerald-dark: #047857;
+  --amber: #f59e0b;
+  --slate-900: #0f172a;
+  --slate-700: #334155;
+  --slate-500: #64748b;
+  --slate-200: #e2e8f0;
+  --glass: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --shadow-lg: 0 20px 45px -12px rgba(15, 23, 42, 0.14);
+  --shadow-hover: 0 24px 50px -12px rgba(79, 70, 229, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  margin: 0;
+  padding: 36px 20px 80px;
+  color: var(--slate-900);
+  min-height: 100vh;
+  background-color: #eef2ff;
+  background-image:
+    radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.22) 0px, transparent 50%),
+    radial-gradient(at 90% 15%, rgba(6, 182, 212, 0.22) 0px, transparent 50%),
+    radial-gradient(at 50% 95%, rgba(124, 58, 237, 0.16) 0px, transparent 55%);
+  background-attachment: fixed;
+  line-height: 1.6;
+}
+
+body > * {
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* En-tête héroïque */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding: 8px 4px;
+  animation: fadeSlideDown 0.5s ease both;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(120deg, var(--indigo-dark), var(--indigo), var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 0.96rem;
+  color: var(--slate-500);
+  font-weight: 500;
+}
+
+/* Barre de navigation flottante effet verre */
+nav {
+  background: linear-gradient(120deg, rgba(30, 27, 75, 0.94), rgba(79, 70, 229, 0.92));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin-bottom: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 12px 30px -8px rgba(49, 46, 129, 0.35);
+  animation: fadeSlideDown 0.6s ease both;
+}
+
+nav a {
+  color: #e0e7ff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 9px 16px;
+  border-radius: 11px;
+  transition: all 0.22s ease;
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Cartes principales en verre dépoli */
+.boite {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 26px 28px;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: fadeSlideUp 0.55s ease both;
+}
+
+.boite:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.boite h2 {
+  margin: 0 0 18px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--slate-900);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.boite h2::before {
+  content: "";
+  width: 6px;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--indigo), var(--cyan));
+  flex-shrink: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+/* Champs de saisie élégants */
+input, select, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  margin: 4px 0 14px;
+  border: 1.5px solid var(--slate-200);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--slate-900);
+  background: rgba(255, 255, 255, 0.9);
+  transition: all 0.2s ease;
+}
+
+input::placeholder {
+  color: #94a3b8;
+}
+
+input:hover, select:hover, textarea:hover {
+  border-color: #cbd5e1;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.14);
+  transform: translateY(-1px);
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0 8px 0 0;
+  vertical-align: middle;
+  accent-color: var(--indigo);
+  cursor: pointer;
+}
+
+label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--slate-700);
+  cursor: pointer;
+}
+
+/* Boutons dynamiques */
+button {
+  padding: 11px 20px;
+  background: linear-gradient(135deg, var(--indigo), var(--violet));
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.55);
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -6px rgba(79, 70, 229, 0.65);
+  filter: brightness(1.06);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button.success {
+  background: linear-gradient(135deg, #10b981, var(--emerald-dark));
+  box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.55);
+}
+
+button.success:hover {
+  box-shadow: 0 12px 24px -6px rgba(16, 185, 129, 0.65);
+}
+
+button.secondary {
+  background: linear-gradient(135deg, #475569, #334155);
+  box-shadow: 0 6px 16px -6px rgba(51, 65, 85, 0.45);
+}
+
+/* Cartes d'éléments (annonces, correspondances, messages, archives) */
+.item {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-left: 5px solid var(--indigo);
+  padding: 16px 18px;
+  margin: 12px 0;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  transition: all 0.2s ease;
+}
+
+.item:hover {
+  transform: translateX(4px) translateY(-1px);
+  border-left-color: var(--cyan);
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.1);
+}
+
+/* Badges colorés */
+.badge {
+  display: inline-block;
+  padding: 4px 11px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 999px;
+  background: rgba(79, 70, 229, 0.1);
+  color: var(--indigo-dark);
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  margin-right: 6px;
+  margin-bottom: 8px;
+}
+
+/* Bandeau confidentialité */
+.alerte-secu {
+  font-size: 0.88rem;
+  color: #1e3a8a;
+  background: linear-gradient(90deg, rgba(219, 234, 254, 0.75), rgba(224, 242, 254, 0.75));
+  border: 1px solid rgba(147, 197, 253, 0.7);
+  border-left: 4px solid var(--cyan);
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+/* Animations douces d'apparition */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive mobile */
+@media (max-width: 640px) {
+  body {
+    padding: 20px 12px 50px;
+  }
+  h1 {
+    font-size: 1.6rem;
+  }
+  .boite {
+    padding: 18px;
+    border-radius: 16px;
+  }
+  nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  nav a {
+    text-align: center;
+  }
+}
