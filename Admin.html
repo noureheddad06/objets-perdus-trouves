@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Agent de dépôt & Administrateur</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Espace Agent de dépôt & Administrateur</h1>
+      <p class="subtitle">Validation après vérification, remise au propriétaire et archivage</p>
+    </div>
+    <button class="secondary" onclick="resetDemo()">Réinitialiser démo</button>
+  </header>
+
+  <nav>
+    <a href="index.html">Déclarer & Catalogue</a>
+    <a href="restitution.html">Correspondances & Échange</a>
+    <a href="admin.html">Agent & Administrateur</a>
+  </nav>
+
+  <div class="boite">
+    <h2>Dossiers en cours de vérification & remise</h2>
+    <div id="demandes"></div>
+  </div>
+
+  <div class="boite">
+    <h2>Dossiers clôturés et archivés</h2>
+    <div id="archives"></div>
+  </div>
+
+  <script src="app3.js"></script>
+</body>
+</html>
